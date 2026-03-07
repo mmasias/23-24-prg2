@@ -3,10 +3,10 @@ import java.util.Random;
 
 class CCCF {
 
-    final static int MINUTESOFDAY = 720;
+    final static int MINUTES_SUPERMARKET_OPEN  = 720;
     final static double CLIENT_ARRIVAL_PROBABILITY = 0.4;
     final static Random RANDOM = new Random();
-    static int minutesWithoutClients = 0;
+    static int minutesWithoutCustomers = 0;
 
     public static void main(String[] args) {
 
@@ -82,20 +82,20 @@ class CCCF {
         int newNumberOfCustomers;
 
         if (customerHasArrived) {
-            minutesWithoutClients = 0;
+            minutesWithoutCustomers = 0;
             newNumberOfCustomers = numberOfCustomersWaiting += 1;
             System.out.println("A customer has arrived!");
         } else {
-            minutesWithoutClients += 1;
+            minutesWithoutCustomers += 1;
             newNumberOfCustomers = numberOfCustomersWaiting;
-            System.out.println("No ha llegado nadie" + minutesWithoutClients);
+            System.out.println("No ha llegado nadie" + minutesWithoutCustomers);
         }
 
         return newNumberOfCustomers;
     }
 
     static boolean checkIfCarrefourIsOpen(int time) {
-        return time <= MINUTESOFDAY;
+        return time <= MINUTES_SUPERMARKET_OPEN ;
     }
 
 }
